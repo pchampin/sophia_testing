@@ -1,0 +1,16 @@
+project: https://github.com/pchampin/sophia_rs
+
+# set and uncommend the assertor below,
+# or provided on the command line or with the SOPHIA_TESTING_ASSERTOR env variable
+# assertor: https://champin.net/#pa
+
+manifests:
+  - https://w3c.github.io/json-ld-api/tests/toRdf-manifest.jsonld
+
+proxies:
+  - ns: https://w3c.github.io/json-ld-api/
+    path: ../proxy/json-ld-api/
+
+overrides:
+  # - test: https://example.com/test1
+  #   pass:

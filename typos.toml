@@ -1,0 +1,7 @@
+[default]
+extend-ignore-identifiers-re = [
+]
+extend-ignore-re = [
+  "Manifeste d'exemple",
+]
+

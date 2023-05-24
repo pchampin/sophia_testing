@@ -1,0 +1,106 @@
+project: https://github.com/pchampin/sophia_rs
+
+# set and uncommend the assertor below,
+# or provided on the command line or with the SOPHIA_TESTING_ASSERTOR env variable
+# assertor: https://champin.net/#pa
+
+manifests:
+  - https://w3c.github.io/rdf-tests/sparql/sparql10/manifest.ttl
+  - https://w3c.github.io/rdf-tests/sparql/sparql11/manifest-sparql11-query.ttl
+  - https://w3c.github.io/rdf-tests/sparql/sparql12/manifest.ttl
+
+proxies:
+  - ns: https://w3c.github.io/rdf-tests/
+    path: ../proxy/rdf-tests/
+
+  - ns: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/
+    path: ../proxy/rdf-tests/sparql/sparql10/
+
+  - ns: http://www.w3.org/2009/sparql/docs/tests/data-sparql11/
+    path: ../proxy/rdf-tests/sparql/sparql11/
+
+overrides:
+    ## NOT IMPLEMENTED BY SOPHIA
+
+  - test: http://www.w3.org/2009/sparql/docs/tests/data-sparql11/functions/manifest#bnode01
+    inapplicable: "Skipping: sophia_sparql deliberately does not comply (yet?) for BNODE(str)"
+
+  - test: http://www.w3.org/2009/sparql/docs/tests/data-sparql11/property-path/manifest#values_and_path
+    inapplicable: "Skipping: sophia_sparql deliberately does not comply (yet?) with property paths corner cases"
+
+  - test: http://www.w3.org/2009/sparql/docs/tests/data-sparql11/property-path/manifest#zero_or_one_set_start
+    inapplicable: "Skipping: sophia_sparql deliberately does not comply (yet?) with property paths corner cases"
+
+  - test: http://www.w3.org/2009/sparql/docs/tests/data-sparql11/property-path/manifest#zero_or_more_set_start
+    inapplicable: "Skipping: sophia_sparql deliberately does not comply (yet?) with property paths corner cases"
+
+  - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/regex/manifest#regex-no-metacharacters
+    inapplicable: "Skipping: sophia_sparql deliberately does not support (yet) the REGEX `q` flag"
+
+  - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/regex/manifest#regex-no-metacharacters-case-insensitive
+    inapplicable: "Skipping: sophia_sparql deliberately does not support (yet) the REGEX `q` flag"
+
+  - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/open-world/manifest#date-2
+    inapplicable: "Skipping: sophia_sparql deliberately does not support (yet) xsd:date"
+
+  - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/open-world/manifest#date-3
+    inapplicable: "Skipping: sophia_sparql deliberately does not support (yet) xsd:date"
+
+  - test: https://w3c.github.io/rdf-tests/sparql/sparql12/codepoint-escapes/manifest#codepoint-esc-01
+    inapplicable: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
+
+  - test: https://w3c.github.io/rdf-tests/sparql/sparql12/codepoint-escapes/manifest#codepoint-esc-02
+    inapplicable: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
+
+  - test: https://w3c.github.io/rdf-tests/sparql/sparql12/codepoint-escapes/manifest#codepoint-esc-bad-03
+    inapplicable: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
+
+  - test: https://w3c.github.io/rdf-tests/sparql/sparql12/codepoint-escapes/manifest#codepoint-esc-06
+    inapplicable: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
+
+  - test: https://w3c.github.io/rdf-tests/sparql/sparql12/codepoint-escapes/manifest#codepoint-esc-07
+    inapplicable: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
+
+  - test: https://w3c.github.io/rdf-tests/sparql/sparql12/codepoint-escapes/manifest#codepoint-esc-08
+    inapplicable: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
+
+  - test: https://w3c.github.io/rdf-tests/sparql/sparql12/syntax-triple-terms-negative/manifest#tripleterm-subject-03
+    inapplicable: "Skipping: sophia_sparql accepts considers the BIND as a call to TRIPLE(), which is syntactically correct but produces no triple"
+
+  - test: https://w3c.github.io/rdf-tests/sparql/sparql12/syntax-triple-terms-negative/manifest#tripleterm-subject-06
+    inapplicable: "Skipping: sophia_sparql accepts considers the BIND as a call to TRIPLE(), which is syntactically correct but produces no triple"
+
+  ## BUG IN DEPENDENCIES
+
+  - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/syntax-sparql3/manifest#syn-bad-26
+    inapplicable: "Skipping: this is a bug in spargaera, possibly a deemed feature"
+
+  - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/optional-filter/manifest#dawg-optional-filter-005-not-simplified
+    inapplicable: "Skipping: this is a bug in spargebra: oxigraph/oxigraph#1678"
+
+  - test: https://w3c.github.io/rdf-tests/sparql/sparql12/syntax/manifest#nested-aggregate-functions
+    inapplicable: "Skipping: this is a bug in spargebra, will likely be fixed in the future (see oxigraph/oxigraph#1678)"
+
+  ## FALSE NEGATIVES (should be revised every once in a while, to check they did not breaks)
+
+  - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/reduced/manifest#reduced-2
+    pass:  # REDUCED allows for variability; Sophia's result is different, but still correct
+
+  ## NOT VALID ANYMORE (SPARQL 1.0 tests for which the spec seems to have changed)
+
+  - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/expr-builtin/manifest#lang-case-insensitive-ne
+    inapplicable: "language-tag's case is no longer part of the abstract data model"
+
+  - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/open-world/manifest#open-eq-08
+    inapplicable: "the test considers that :unknown can be compared with rdf:langString, which is not what the spec says"
+
+  - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/open-world/manifest#open-eq-10
+    inapplicable: "the test considers that :unknown can be compared with rdf:langString, which is not what the spec says"
+
+  - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/open-world/manifest#open-eq-11
+    inapplicable: "the test considers that :unknown can be compared with rdf:langString, which is not what the spec says"
+
+  - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/open-world/manifest#open-eq-12
+    inapplicable: "the test considers that :unknown can be compared with rdf:langString, which is not what the spec says"
+
+# no command, only testable for Sophia at the moment

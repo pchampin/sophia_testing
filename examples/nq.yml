@@ -1,0 +1,27 @@
+project: https://github.com/pchampin/sophia_rs
+
+# set and uncommend the assertor below,
+# or provided on the command line or with the SOPHIA_TESTING_ASSERTOR env variable
+# assertor: https://champin.net/#pa
+
+manifests:
+  - https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-n-quads/manifest.ttl
+
+proxies:
+  - ns: https://w3c.github.io/rdf-tests/
+    path: ../proxy/rdf-tests/
+
+overrides:
+#   - test: https://example.org/test1
+#     pass:
+
+command:
+  - sop
+  - parse
+  - --format
+  - nq
+  - "!"
+  - serialize
+  - --format
+  - nq
+  - --canonical

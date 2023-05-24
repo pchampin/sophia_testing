@@ -1,0 +1,22 @@
+project: https://github.com/pchampin/sophia_rs
+
+# set and uncommend the assertor below,
+# or provided on the command line or with the SOPHIA_TESTING_ASSERTOR env variable
+# assertor: https://champin.net/#pa
+
+manifests:
+  - https://w3c.github.io/rdf-canon/tests/manifest.ttl
+
+proxies:
+  - ns: https://w3c.github.io/rdf-canon/
+    path: ../proxy/rdf-canon/
+
+overrides:
+#   - test: https://example.org/test1
+#     pass:
+
+command:
+  - sop
+  - canonicalize
+  - --hash-function
+  - "%hash_algorithm"

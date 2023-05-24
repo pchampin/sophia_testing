@@ -1,0 +1,62 @@
+project: https://github.com/pchampin/sophia_rs
+
+# set and uncommend the assertor below,
+# or provided on the command line or with the SOPHIA_TESTING_ASSERTOR env variable
+# assertor: https://champin.net/#pa
+
+manifests:
+  - https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-trig/manifest.ttl
+
+proxies:
+  - ns: https://w3c.github.io/rdf-tests/
+    path: ../proxy/rdf-tests/
+
+overrides:
+  # the following bad-syntax tests are actually valid in *generalized* TriG
+        
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-trig/manifest.ttl#trig-syntax-bad-struct-04
+    inapplicable: valid in generalized TriG
+        
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-trig/manifest.ttl#trig-syntax-bad-struct-05
+    inapplicable: valid in generalized TriG
+        
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-trig/manifest.ttl#trig-syntax-bad-struct-06
+    inapplicable: valid in generalized TriG
+        
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-trig/manifest.ttl#trig-syntax-bad-struct-07
+    inapplicable: valid in generalized TriG
+        
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-trig/manifest.ttl#trig-syntax-bad-struct-14
+    inapplicable: valid in generalized TriG
+        
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-trig/manifest.ttl#trig-syntax-bad-struct-15
+    inapplicable: valid in generalized TriG
+        
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-trig/manifest.ttl#trig-syntax-bad-struct-16
+    inapplicable: valid in generalized TriG
+        
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-trig/manifest.ttl#trig-syntax-bad-struct-17
+    inapplicable: valid in generalized TriG
+        
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-trig/manifest.ttl#trig-syntax-bad-kw-04
+    inapplicable: valid in generalized TriG
+        
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-trig/manifest.ttl#trig-syntax-bad-kw-05
+    inapplicable: valid in generalized TriG
+        
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-trig/syntax#trig12-bad-1
+    inapplicable: valid in generalized TriG
+        
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-trig/syntax#trig12-bad-2
+    inapplicable: valid in generalized TriG
+        
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-trig/syntax#trig12-bad-3
+    inapplicable: valid in generalized TriG
+
+command:
+  - sop
+  - parse
+  - --format
+  - gtrig
+  - --base
+  - "%action_iri"

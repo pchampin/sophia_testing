@@ -1,0 +1,34 @@
+# Example config file for sophia-tests
+
+# project: https://example.org/your-project
+
+# assertor: https://example.org/your#identity
+
+# manifests:
+#   - https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-turtle/manifest.ttl
+
+# # directories mirroring test-suite namespaces.
+# # paths are relative to this file's directory
+# proxies:
+#   - ns: https://w3c.github.io/rdf-tests/
+#     path: ./proxy/rdf-tests/
+
+# # override the result of some tests
+# overrides:
+#   - test: https://example.org/test1
+#     pass: ""
+#
+#   - test: https://example.org/test1
+#     inapplicable: here some message explaining why we skip this test
+
+# # command line to run each test
+# # the 'action' of the test will be passed on stdin
+# # the content of 'stdout' will be compared against the expected 'result' of the test
+# # (this may vary for some kinds of tests)
+# command:
+#   - sop
+#   - parse
+#   - --format
+#   - turtle
+#   - --base
+#   - "%action_iri"  # this magic argument will be replaced with the URI of the test file

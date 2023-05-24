@@ -1,0 +1,16 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix ex: <onto#>.
+
+<> a mf:Manifest ;
+    rdfs:label "Example manifest"@en, "Manifeste d'exemple"@fr;
+    mf:include (<example2.ttl#manifest> <example3>);
+    rdfs:seeAlso <example2.ttl>;
+    mf:entries (
+        [
+            a mf:ManifestEntry, ex:OddTest ;
+            mf:name "entry 1.1";
+            mf:action "ACTION";
+        ]
+    );
+.

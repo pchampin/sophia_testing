@@ -1,0 +1,19 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+@prefix ex: <onto#>.
+
+<#manifest> a mf:Manifest ;
+    mf:entries (
+        [
+            a mf:ManifestEntry, ex:EvenTest ;
+            mf:name "entry 2.1";
+            mf:action <example1.ttl> ;
+            mf:result <example3> ;
+        ]
+        [
+            a ex:EvenTest ;
+            mf:name "entry 2.2";
+            mf:action "foo" ;
+            mf:result "bar" ;
+        ]
+    );
+.

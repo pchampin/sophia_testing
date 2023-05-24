@@ -1,0 +1,14 @@
+[workspace]
+members = ["lib", "bin"]
+resolver = "2"
+
+[workspace.dependencies]
+log = "0.4"
+regex = "1"
+
+[workspace.dependencies.sophia]
+# version = "0.9"
+git = "https://github.com/pchampin/sophia_rs.git"
+rev = "55f518c"
+features = ["http_client", "jsonld", "reasoner", "sparql", "xml"]
+# path = "../sophia_rs/sophia"

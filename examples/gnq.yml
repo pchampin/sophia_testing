@@ -1,0 +1,72 @@
+project: https://github.com/pchampin/sophia_rs
+
+# set and uncommend the assertor below,
+# or provided on the command line or with the SOPHIA_TESTING_ASSERTOR env variable
+# assertor: https://champin.net/#pa
+
+manifests:
+  - https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-n-quads/manifest.ttl
+
+proxies:
+  - ns: https://w3c.github.io/rdf-tests/
+    path: ../proxy/rdf-tests/
+
+overrides:
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-n-quads/c14n#triple-term-02
+    inapplicable: valid in generalized N-Quads
+
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-n-quads/syntax#nquads12-bad-02
+    inapplicable: valid in generalized N-Quads
+
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-n-quads/syntax#nquads12-bad-03
+    inapplicable: valid in generalized N-Quads
+
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-n-quads/syntax#nquads12-bad-05
+    inapplicable: valid in generalized N-Quads
+
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-n-quads/syntax#nquads12-bad-06
+    inapplicable: valid in generalized N-Quads
+
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-n-quads/syntax#nquads12-bad-07
+    inapplicable: valid in generalized N-Quads
+
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-n-quads/syntax#nquads12-bad-08
+    inapplicable: valid in generalized N-Quads
+
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-n-quads/syntax#nquads12-bad-10
+    inapplicable: valid in generalized N-Quads
+
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-n-quads/manifest.ttl#nq-syntax-bad-literal-01
+    inapplicable: valid in generalized N-Quads
+
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-n-quads/manifest.ttl#nq-syntax-bad-literal-02
+    inapplicable: valid in generalized N-Quads
+
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-n-quads/manifest.ttl#nq-syntax-bad-literal-03
+    inapplicable: valid in generalized N-Quads
+
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-n-quads/manifest.ttl#nq-syntax-bad-uri-01
+    inapplicable: valid in generalized N-Quads
+
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-n-quads/manifest.ttl#nt-syntax-bad-uri-06
+    inapplicable: valid in generalized N-Quads
+
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-n-quads/manifest.ttl#nt-syntax-bad-uri-07
+    inapplicable: valid in generalized N-Quads
+
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-n-quads/manifest.ttl#nt-syntax-bad-uri-08
+    inapplicable: valid in generalized N-Quads
+
+  - test: https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-n-quads/manifest.ttl#nt-syntax-bad-uri-09
+    inapplicable: valid in generalized N-Quads
+
+command:
+  - sop
+  - parse
+  - --format
+  - gnq
+  - "!"
+  - serialize
+  - --format
+  - nq
+  - --canonical

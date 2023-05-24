@@ -1,0 +1,30 @@
+[package]
+name = "sophia_testing_cli"
+version = "0.1.0"
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env", "wrap_help"] }
+clap-verbosity-flag = "3"
+env_logger = "0.11"
+glob = "0.3"
+log.workspace = true
+regex.workspace = true
+reqwest = { version = "0.13", features = ["blocking"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde-saphyr = "0" # YAML
+serde_regex = "1"
+sophia.workspace = true
+sophia_testing.path = "../lib"
+thiserror = "2"
+
+[dev-dependencies]
+test-case = "1"
+
+[[bin]]
+name = "sophia-tests"
+path = "src/main.rs"

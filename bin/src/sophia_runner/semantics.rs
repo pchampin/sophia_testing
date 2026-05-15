@@ -42,7 +42,7 @@ fn test_entailment(
         dispatch_ruleset::<Nothing>(e, expected)
     } else {
         if d.iter().any(|t| rdf::XMLLiteral == t || rdf::JSON == t) {
-            Ok(TestOutcome::Untested(
+            Ok(TestOutcome::Inapplicable(
                 "datatype rdf::XMLLiteral and rdf::JSON are not supported".into(),
             ))
         } else {

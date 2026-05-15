@@ -13,8 +13,6 @@ proxies:
     path: ../proxy/rdf-tests/
 
 overrides:
-  - test: https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics#malformed-literal
-    fail: TODO need to better deal with inconsistent graph in the test harness
 
   ## tests from the unofficial manifest-az.ttl
 
@@ -32,3 +30,6 @@ overrides:
 
   - test: "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/az-tests/manifest.ttl#same-as-one"
     inapplicable: reasoning on exhaustive value spaces is not supported by Sophia
+
+  - test: "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/az-tests/manifest.ttl#ill-formed-string"
+    inapplicable: Sophia does not forbid \u0000 in a string

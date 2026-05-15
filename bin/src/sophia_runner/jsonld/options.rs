@@ -96,7 +96,6 @@ where
         }
     }
 
-    #[expect(dead_code)] // could become useful in the future, or if reused elsewhere
     /// The generalized RDF flag (assuming it defaults to false)
     pub fn produce_generalized_rdf(&self) -> ResourceResult<bool, G> {
         match self.get_any_term(jt::produceGeneralizedRdf)? {
@@ -182,7 +181,8 @@ where
         let mut ret = JsonLdOptions::default()
             .with_processing_mode(self.processing_mode()?)
             .with_use_native_types(self.use_native_types()?)
-            .with_use_rdf_type(self.use_rdf_type()?);
+            .with_use_rdf_type(self.use_rdf_type()?)
+            .with_produce_generalized_rdf(self.produce_generalized_rdf()?);
         if let Some(base) = self.base()? {
             ret = ret.with_base(base.map_unchecked(|txt| Arc::from(txt.as_ref())));
         }

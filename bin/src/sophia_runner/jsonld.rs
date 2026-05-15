@@ -2,8 +2,12 @@ use std::{error::Error, sync::Arc};
 
 use sophia::{
     api::{
-        dataset::Dataset, ns::rdf, parser::QuadParser, serializer::QuadSerializer,
-        source::QuadSource, term::Term,
+        dataset::Dataset,
+        ns::rdf,
+        parser::QuadParser,
+        serializer::{QuadSerializer, Stringifier},
+        source::QuadSource,
+        term::Term,
     },
     inmem::dataset::LightDataset,
     iri::Iri,
@@ -88,6 +92,7 @@ pub fn jsonld_from_rdf(e: &MyEntry) -> Result<TestOutcome, Box<dyn Error>> {
         Ok(TestOutcome::Passed)
     } else {
         let got = got.to_string();
+        eprintln!("#### {}\n", e.id().iri().unwrap());
         eprintln!("# GOT\n {got}\n");
         eprintln!("# EXP\n {expected}\n\n");
         Ok(TestOutcome::Failed(got))
@@ -115,18 +120,16 @@ pub fn jsonld_to_rdf(e: &MyEntry) -> Result<TestOutcome, Box<dyn Error>> {
         }
         None => (JsonLdOptions::default(), None, false),
     };
-    let mut options = options.with_document_loader_closure(|| build_fs_loader(e.loader()));
-    if let Some(iri) = e.action()?.iri() {
-        let base = Iri::new(Arc::from(iri.as_str()))?;
-        options = options.with_base(base);
-    }
     if matches!(spec_version, Some(x) if x == "json-ld-1.0") {
         return Ok(TestOutcome::Inapplicable(
             "specVersion is json-ld-1.0".into(),
         ));
     }
-
-    // NB: we do not use e.action_dataset, because we need to preserve bnode labels
+    let mut options = options.with_document_loader_closure(|| build_fs_loader(e.loader()));
+    if options.base().is_none() {
+        let base = Iri::new(Arc::from(e.action()?.iri().unwrap().unwrap().as_ref()))?;
+        options = options.with_base(base);
+    }
     let bytes = e.action_content()?.0;
     let jldp = sophia::jsonld::JsonLdParser::new_with_options(options);
     let got = jldp.parse(&bytes[..]).collect_quads::<LightDataset>();
@@ -144,12 +147,25 @@ pub fn jsonld_to_rdf(e: &MyEntry) -> Result<TestOutcome, Box<dyn Error>> {
 
     let got = got?;
 
-    let exp: LightDataset = e.result_dataset()?;
+    let exp_data = e.result_content()?.0;
+    let exp = sophia::turtle::parser::gnq::parse_bufread(&exp_data[..]).collect_quads()?;
+
     match sophia::isomorphism::isomorphic_datasets(&got, &exp)? {
         true => Ok(TestOutcome::Passed),
-        false => Ok(TestOutcome::Failed(
-            "Parsed dataset does not match expected result".into(),
-        )),
+        false => {
+            let stringify = |ds| {
+                sophia::turtle::serializer::nq::NQuadsSerializer::new_stringifier()
+                    .serialize_dataset(&ds)
+                    .unwrap()
+                    .to_string()
+            };
+            eprintln!("#### {}\n", e.id().iri().unwrap());
+            eprintln!("# GOT\n {}\n", stringify(got));
+            eprintln!("# EXP\n {}\n", stringify(exp));
+            Ok(TestOutcome::Failed(
+                "Parsed dataset does not match expected result".into(),
+            ))
+        }
     }
 }
 

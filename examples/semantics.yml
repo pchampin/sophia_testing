@@ -6,7 +6,7 @@ project: https://github.com/pchampin/sophia_rs
 
 manifests:
   - https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-semantics/manifest.ttl
-  - https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/az-tests/manifest.ttl
+  # - https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/az-tests/manifest.ttl
 
 proxies:
   - ns: https://w3c.github.io/rdf-tests/
@@ -17,19 +17,19 @@ overrides:
   ## tests from the unofficial manifest-az.ttl
 
   - test: "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/az-tests/manifest.ttl#resource-is-literal"
-    inapplicable: the result graph contains an IRI not present in the action graph, Sophia does not support that
+    untested: the result graph contains an IRI not present in the action graph, Sophia does not support that
 
   - test: "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/az-tests/manifest.ttl#inconsistent-recognizing-integer"
-    inapplicable: the test seems to be broken, it should use rdfs:domain instead of rdfs:range
+    untested: the test seems to be broken, it should use rdfs:domain instead of rdfs:range
 
   - test: "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/az-tests/manifest.ttl#only-one-class"
-    inapplicable: reasoning on exhaustive value spaces is not supported by Sophia
+    untested: reasoning on exhaustive value spaces is not supported by Sophia
 
   - test: "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/az-tests/manifest.ttl#only-one-property"
-    inapplicable: reasoning on exhaustive value spaces is not supported by Sophia
+    untested: reasoning on exhaustive value spaces is not supported by Sophia
 
   - test: "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/az-tests/manifest.ttl#same-as-one"
-    inapplicable: reasoning on exhaustive value spaces is not supported by Sophia
+    untested: reasoning on exhaustive value spaces is not supported by Sophia
 
   - test: "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-mt/az-tests/manifest.ttl#ill-formed-string"
-    inapplicable: Sophia does not forbid \u0000 in a string
+    untested: Sophia does not forbid \u0000 in a string

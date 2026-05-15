@@ -14,31 +14,31 @@ proxies:
 overrides:
 
   - test: https://w3c.github.io/json-ld-api/tests/toRdf-manifest.jsonld#tdi09
-    inapplicable: |
+    untested: |
       issue inherited from crate json-ld
       json-ld does not prepend direction with _ when there is no language
 
   - test: https://w3c.github.io/json-ld-api/tests/toRdf-manifest.jsonld#tdi10
-    inapplicable: |
+    untested: |
       issue inherited from crate json-ld
       json-ld does not lowercase language tag in i18n:
 
   - test: https://w3c.github.io/json-ld-api/tests/toRdf-manifest.jsonld#tdi11
-    inapplicable: |
+    untested: |
       issue inherited from crate json-ld
       it seems that json-ld does not generate the compound literal properties
 
   - test: https://w3c.github.io/json-ld-api/tests/toRdf-manifest.jsonld#tdi12
-    inapplicable: |
+    untested: |
       issue inherited from crate json-ld
       it seems that json-ld does not generate the compound literal properties
 
   - test: https://w3c.github.io/json-ld-api/tests/toRdf-manifest.jsonld#te122
-    inapplicable: |
+    untested: |
       issue inherited from crate json-ld
       instead of "@id":null, json-ld removes "@id", leading to a bnode
 
   - test: https://w3c.github.io/json-ld-api/tests/toRdf-manifest.jsonld#tli12
-    inapplicable: |
+    untested: |
       issue inherited from crate json-ld
       json-ld refuses to expand with an invalid base IRI (fair enough)

@@ -23,63 +23,63 @@ overrides:
     ## NOT IMPLEMENTED BY SOPHIA
 
   - test: http://www.w3.org/2009/sparql/docs/tests/data-sparql11/functions/manifest#bnode01
-    inapplicable: "Skipping: sophia_sparql deliberately does not comply (yet?) for BNODE(str)"
+    untested: "Skipping: sophia_sparql deliberately does not comply (yet?) for BNODE(str)"
 
   - test: http://www.w3.org/2009/sparql/docs/tests/data-sparql11/property-path/manifest#values_and_path
-    inapplicable: "Skipping: sophia_sparql deliberately does not comply (yet?) with property paths corner cases"
+    untested: "Skipping: sophia_sparql deliberately does not comply (yet?) with property paths corner cases"
 
   - test: http://www.w3.org/2009/sparql/docs/tests/data-sparql11/property-path/manifest#zero_or_one_set_start
-    inapplicable: "Skipping: sophia_sparql deliberately does not comply (yet?) with property paths corner cases"
+    untested: "Skipping: sophia_sparql deliberately does not comply (yet?) with property paths corner cases"
 
   - test: http://www.w3.org/2009/sparql/docs/tests/data-sparql11/property-path/manifest#zero_or_more_set_start
-    inapplicable: "Skipping: sophia_sparql deliberately does not comply (yet?) with property paths corner cases"
+    untested: "Skipping: sophia_sparql deliberately does not comply (yet?) with property paths corner cases"
 
   - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/regex/manifest#regex-no-metacharacters
-    inapplicable: "Skipping: sophia_sparql deliberately does not support (yet) the REGEX `q` flag"
+    untested: "Skipping: sophia_sparql deliberately does not support (yet) the REGEX `q` flag"
 
   - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/regex/manifest#regex-no-metacharacters-case-insensitive
-    inapplicable: "Skipping: sophia_sparql deliberately does not support (yet) the REGEX `q` flag"
+    untested: "Skipping: sophia_sparql deliberately does not support (yet) the REGEX `q` flag"
 
   - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/open-world/manifest#date-2
-    inapplicable: "Skipping: sophia_sparql deliberately does not support (yet) xsd:date"
+    untested: "Skipping: sophia_sparql deliberately does not support (yet) xsd:date"
 
   - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/open-world/manifest#date-3
-    inapplicable: "Skipping: sophia_sparql deliberately does not support (yet) xsd:date"
+    untested: "Skipping: sophia_sparql deliberately does not support (yet) xsd:date"
 
   - test: https://w3c.github.io/rdf-tests/sparql/sparql12/codepoint-escapes/manifest#codepoint-esc-01
-    inapplicable: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
+    untested: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
 
   - test: https://w3c.github.io/rdf-tests/sparql/sparql12/codepoint-escapes/manifest#codepoint-esc-02
-    inapplicable: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
+    untested: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
 
   - test: https://w3c.github.io/rdf-tests/sparql/sparql12/codepoint-escapes/manifest#codepoint-esc-bad-03
-    inapplicable: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
+    untested: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
 
   - test: https://w3c.github.io/rdf-tests/sparql/sparql12/codepoint-escapes/manifest#codepoint-esc-06
-    inapplicable: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
+    untested: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
 
   - test: https://w3c.github.io/rdf-tests/sparql/sparql12/codepoint-escapes/manifest#codepoint-esc-07
-    inapplicable: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
+    untested: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
 
   - test: https://w3c.github.io/rdf-tests/sparql/sparql12/codepoint-escapes/manifest#codepoint-esc-08
-    inapplicable: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
+    untested: "Skipping: sophia_sparql deliberately handles unicode escape sequences like Turtle, diverging from the SPARQL spec"
 
   - test: https://w3c.github.io/rdf-tests/sparql/sparql12/syntax-triple-terms-negative/manifest#tripleterm-subject-03
-    inapplicable: "Skipping: sophia_sparql accepts considers the BIND as a call to TRIPLE(), which is syntactically correct but produces no triple"
+    untested: "Skipping: sophia_sparql accepts considers the BIND as a call to TRIPLE(), which is syntactically correct but produces no triple"
 
   - test: https://w3c.github.io/rdf-tests/sparql/sparql12/syntax-triple-terms-negative/manifest#tripleterm-subject-06
-    inapplicable: "Skipping: sophia_sparql accepts considers the BIND as a call to TRIPLE(), which is syntactically correct but produces no triple"
+    untested: "Skipping: sophia_sparql accepts considers the BIND as a call to TRIPLE(), which is syntactically correct but produces no triple"
 
   ## BUG IN DEPENDENCIES
 
   - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/syntax-sparql3/manifest#syn-bad-26
-    inapplicable: "Skipping: this is a bug in spargaera, possibly a deemed feature"
+    untested: "Skipping: this is a bug in spargaera, possibly a deemed feature"
 
   - test: http://www.w3.org/2001/sw/DataAccess/tests/data-r2/optional-filter/manifest#dawg-optional-filter-005-not-simplified
-    inapplicable: "Skipping: this is a bug in spargebra: oxigraph/oxigraph#1678"
+    untested: "Skipping: this is a bug in spargebra: oxigraph/oxigraph#1678"
 
   - test: https://w3c.github.io/rdf-tests/sparql/sparql12/syntax/manifest#nested-aggregate-functions
-    inapplicable: "Skipping: this is a bug in spargebra, will likely be fixed in the future (see oxigraph/oxigraph#1678)"
+    untested: "Skipping: this is a bug in spargebra, will likely be fixed in the future (see oxigraph/oxigraph#1678)"
 
   ## FALSE NEGATIVES (should be revised every once in a while, to check they did not breaks)
 

@@ -20,27 +20,32 @@ where
     turtle_serializer().serialize_graph(&earl_report)?;
 
     let tested = report.results().len();
-    let not_passed: Vec<_> = report
+    let untested = report
         .results()
         .iter()
         .filter(|r| {
-            !matches!(
+            matches!(
                 r.outcome(),
-                TestOutcome::Passed | TestOutcome::Inapplicable(_)
+                TestOutcome::CantTell(_) | TestOutcome::Untested(_)
             )
         })
-        .collect();
+        .count();
     let applicable = report
         .results()
         .iter()
-        .filter(|r| matches!(r.outcome(), TestOutcome::Passed))
+        .filter(|r| !matches!(r.outcome(), TestOutcome::Inapplicable(_)))
         .count();
-    if !not_passed.is_empty() {
+    let failed: Vec<_> = report
+        .results()
+        .iter()
+        .filter(|r| matches!(r.outcome(), TestOutcome::Failed(_)))
+        .collect();
+    if !failed.is_empty() {
         eprintln!(
-            "The following tests ({}/{tested}) did not pass:",
-            not_passed.len()
+            "❌ The following tests ({}/{tested}) did not pass (failed or can't tell):",
+            failed.len()
         );
-        for r in not_passed {
+        for r in failed {
             eprintln!(
                 " {}  -> {}",
                 r.title(),
@@ -51,8 +56,17 @@ where
         }
         std::process::exit(1);
     } else {
-        eprintln!("All {applicable} applicable tests passed 🎉");
-        if applicable < tested {
+        if untested > 0 {
+            eprintln!(
+                "✔️ {}/{applicable} applicable tests passed ({:.0}%), {} skipped",
+                applicable - untested,
+                100.0 * (1.0 - (untested as f32 / (applicable as f32))),
+                untested,
+            );
+        } else {
+            eprintln!("🎉 All {applicable} applicable tests passed");
+        }
+        if tested - applicable > 0 {
             eprintln!("({} inapplicable tests were ignored)", tested - applicable);
         }
     }

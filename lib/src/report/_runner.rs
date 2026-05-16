@@ -196,7 +196,7 @@ where
                             test,
                             title,
                             timestamp: Utc::now(),
-                            outcome: TestOutcome::Untested(format!(
+                            outcome: TestOutcome::CantTell(format!(
                                 "Error while running test: {}",
                                 err
                             )),
@@ -223,7 +223,7 @@ where
                     test,
                     title,
                     timestamp: Utc::now(),
-                    outcome: TestOutcome::Untested(format!("Can not load entry: {}", err)),
+                    outcome: TestOutcome::CantTell(format!("Can not load entry: {}", err)),
                 }
             }
             Ok(entry) => self.run_entry(entry),

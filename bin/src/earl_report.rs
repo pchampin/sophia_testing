@@ -23,12 +23,7 @@ where
     let untested = report
         .results()
         .iter()
-        .filter(|r| {
-            matches!(
-                r.outcome(),
-                TestOutcome::CantTell(_) | TestOutcome::Untested(_)
-            )
-        })
+        .filter(|r| matches!(r.outcome(), TestOutcome::Untested(_)))
         .count();
     let applicable = report
         .results()
@@ -38,7 +33,12 @@ where
     let failed: Vec<_> = report
         .results()
         .iter()
-        .filter(|r| matches!(r.outcome(), TestOutcome::Failed(_)))
+        .filter(|r| {
+            matches!(
+                r.outcome(),
+                TestOutcome::CantTell(_) | TestOutcome::Failed(_)
+            )
+        })
         .collect();
     if !failed.is_empty() {
         eprintln!(
@@ -47,7 +47,8 @@ where
         );
         for r in failed {
             eprintln!(
-                " {}  -> {}",
+                " {} {}  -> {}",
+                emoji(r.outcome()),
                 r.title(),
                 r.test()
                     .map(|iri| iri_patcher(iri.unwrap()))
@@ -67,7 +68,7 @@ where
             eprintln!("🎉 All {applicable} applicable tests passed");
         }
         if tested - applicable > 0 {
-            eprintln!("({} inapplicable tests were ignored)", tested - applicable);
+            eprintln!(" ({} inapplicable tests were ignored)", tested - applicable);
         }
     }
     Ok(())
@@ -95,4 +96,14 @@ pub fn turtle_serializer() -> turtle::TurtleSerializer<std::io::Stdout> {
             .collect(),
         );
     turtle::TurtleSerializer::new_with_config(std::io::stdout(), cfg)
+}
+
+fn emoji(outcome: &TestOutcome) -> &str {
+    match outcome {
+        TestOutcome::Passed => "👍",
+        TestOutcome::Failed(_) => "👎",
+        TestOutcome::CantTell(_) => "🙊",
+        TestOutcome::Inapplicable(_) => "🙉",
+        TestOutcome::Untested(_) => "🙈",
+    }
 }

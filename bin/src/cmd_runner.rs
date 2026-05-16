@@ -25,8 +25,11 @@ pub fn new(
     TestRunner::new_with_extra(convert_iri(project), convert_iri(assertor), command)
         .with_overrides(overrides)
         .with_callback2(rdf_canon_test("RDFC10EvalTest"), parser_eval_identical)
-        .with_callback2(rdf_canon_test("RDFC10MapTest"), inapplicable)
-        .with_callback2(rdf_canon_test("RDFC10NegativeEvalTest"), inapplicable)
+        // .with_callback2(rdf_canon_test("RDFC10MapTest"), TODO)
+        .with_callback2(
+            rdf_canon_test("RDFC10NegativeEvalTest"),
+            parser_negative_syntax,
+        )
         .with_callback2(rdf_test("TestNQuadsNegativeSyntax"), parser_negative_syntax)
         .with_callback2(rdf_test("TestNQuadsPositiveC14N"), parser_eval_identical)
         .with_callback2(rdf_test("TestNQuadsPositiveSyntax"), parser_positive_syntax)
@@ -124,7 +127,7 @@ fn parser_positive_syntax(
         Ok(TestOutcome::Passed)
     } else {
         let err = String::from_utf8_lossy(&output.stderr).to_string();
-        Ok(TestOutcome::Failed(err))
+        Ok(TestOutcome::CantTell(err))
     }
 }
 
@@ -166,12 +169,6 @@ fn triple_parser_eval(e: &MyEntry, command: &Vec<String>) -> Result<TestOutcome,
             "Parsed graph does not match expected result".into(),
         ))
     }
-}
-
-fn inapplicable(_e: &MyEntry, _command: &Vec<String>) -> Result<TestOutcome, Box<dyn Error>> {
-    Ok(TestOutcome::Inapplicable(
-        "Not supported (yet) by the command-line test-runner".into(),
-    ))
 }
 
 /**********************************/

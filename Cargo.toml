@@ -7,8 +7,8 @@ log = "0.4"
 regex = "1"
 
 [workspace.dependencies.sophia]
-# version = "0.9"
-git = "https://github.com/pchampin/sophia_rs.git"
-rev = "efb6327"
+version = "0.10"
+# git = "https://github.com/pchampin/sophia_rs.git"
+# rev = "efb6327"
 # path = "../sophia_rs/sophia"
 features = ["http_client", "jsonld", "reasoner", "sparql", "xml"]
